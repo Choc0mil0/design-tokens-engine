@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Tokens Engine</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <aside class="controls-panel">
+          <div class="brand-block">
+            <p class="eyebrow">Design Tokens Engine</p>
+            <h1 id="app-title">Modular Grid Generator</h1>
+          </div>
+
+          <form class="control-stack" id="grid-form">
+            <label class="field">
+              <span>Layout Concept</span>
+              <select id="concept">
+                <option value="editorial">Editorial Swiss</option>
+                <option value="dashboard">Product Dashboard</option>
+                <option value="gallery">Portfolio Gallery</option>
+                <option value="commerce">Commerce Matrix</option>
+              </select>
+            </label>
+
+            <div class="range-field">
+              <div class="field-header">
+                <label for="columns">Columns</label>
+                <output id="columns-value" for="columns">12</output>
+              </div>
+              <input id="columns" type="range" min="2" max="16" value="12" />
+            </div>
+
+            <div class="range-field">
+              <div class="field-header">
+                <label for="gap">Gap</label>
+                <output id="gap-value" for="gap">24px</output>
+              </div>
+              <input id="gap" type="range" min="4" max="48" step="2" value="24" />
+            </div>
+
+            <div class="range-field">
+              <div class="field-header">
+                <label for="max-width">Max Width</label>
+                <output id="max-width-value" for="max-width">1200px</output>
+              </div>
+              <input id="max-width" type="range" min="720" max="1680" step="40" value="1200" />
+            </div>
+
+            <fieldset class="segmented-field">
+              <legend>Aspect Ratio</legend>
+              <div class="segmented-control" id="ratio-options">
+                <label><input type="radio" name="ratio" value="1 / 1" />1:1</label>
+                <label><input type="radio" name="ratio" value="4 / 3" checked />4:3</label>
+                <label><input type="radio" name="ratio" value="3 / 2" />3:2</label>
+                <label><input type="radio" name="ratio" value="16 / 9" />16:9</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="segmented-field">
+              <legend>Density</legend>
+              <div class="segmented-control" id="density-options">
+                <label><input type="radio" name="density" value="6" />Lean</label>
+                <label><input type="radio" name="density" value="9" checked />Balanced</label>
+                <label><input type="radio" name="density" value="12" />Dense</label>
+              </div>
+            </fieldset>
+
+            <label class="check-field">
+              <input id="show-baseline" type="checkbox" checked />
+              <span>Baseline overlay</span>
+            </label>
+          </form>
+        </aside>
+
+        <section class="preview-panel" aria-label="Generated layout preview">
+          <div class="preview-toolbar">
+            <div>
+              <p class="eyebrow">Live Structure</p>
+              <h2 id="preview-title">Editorial Swiss</h2>
+            </div>
+            <dl class="token-readout" aria-label="Current grid tokens">
+              <div>
+                <dt>Columns</dt>
+                <dd id="readout-columns">12</dd>
+              </div>
+              <div>
+                <dt>Gap</dt>
+                <dd id="readout-gap">24</dd>
+              </div>
+              <div>
+                <dt>Ratio</dt>
+                <dd id="readout-ratio">4:3</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="grid-stage">
+            <div class="grid-preview" id="grid-preview"></div>
+          </div>
+        </section>
+
+        <section class="code-panel" aria-label="Generated code">
+          <div class="code-toolbar">
+            <div class="tabs" role="tablist" aria-label="Code format">
+              <button class="tab is-active" type="button" role="tab" aria-selected="true" data-code="html">HTML</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-code="css">CSS</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-code="tailwind">Tailwind</button>
+            </div>
+            <button class="copy-button" id="copy-code" type="button" title="Copy code">
+              <span aria-hidden="true">Copy</span>
+            </button>
+          </div>
+          <pre class="code-output"><code id="code-output"></code></pre>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
