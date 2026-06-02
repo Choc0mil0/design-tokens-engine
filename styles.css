@@ -140,6 +140,10 @@ input[type="range"] {
   gap: 6px;
 }
 
+.segmented-control.three-up {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .segmented-control label {
   display: grid;
   place-items: center;
@@ -194,7 +198,7 @@ input[type="range"] {
 
 .token-readout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(70px, 1fr));
+  grid-template-columns: repeat(4, minmax(66px, 1fr));
   gap: 8px;
   margin: 0;
 }
@@ -310,6 +314,7 @@ input[type="range"] {
 
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   min-width: 0;
 }
@@ -378,7 +383,7 @@ input[type="range"] {
   }
 
   .token-readout {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .grid-stage {
@@ -397,6 +402,6 @@ input[type="range"] {
 
   .tabs {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

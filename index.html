@@ -26,6 +26,15 @@
               </select>
             </label>
 
+            <fieldset class="segmented-field">
+              <legend>Breakpoint</legend>
+              <div class="segmented-control three-up" id="breakpoint-options">
+                <label><input type="radio" name="breakpoint" value="desktop" checked />Desktop</label>
+                <label><input type="radio" name="breakpoint" value="tablet" />Tablet</label>
+                <label><input type="radio" name="breakpoint" value="mobile" />Mobile</label>
+              </div>
+            </fieldset>
+
             <div class="range-field">
               <div class="field-header">
                 <label for="columns">Columns</label>
@@ -95,6 +104,10 @@
                 <dt>Ratio</dt>
                 <dd id="readout-ratio">4:3</dd>
               </div>
+              <div>
+                <dt>Mode</dt>
+                <dd id="readout-breakpoint">Desktop</dd>
+              </div>
             </dl>
           </div>
 
@@ -109,6 +122,8 @@
               <button class="tab is-active" type="button" role="tab" aria-selected="true" data-code="html">HTML</button>
               <button class="tab" type="button" role="tab" aria-selected="false" data-code="css">CSS</button>
               <button class="tab" type="button" role="tab" aria-selected="false" data-code="tailwind">Tailwind</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-code="tokens">Tokens</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-code="config">Config</button>
             </div>
             <button class="copy-button" id="copy-code" type="button" title="Copy code">
               <span aria-hidden="true">Copy</span>
